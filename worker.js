@@ -1,4 +1,4 @@
-// Servidor de la tienda. Guarda lo que publicas desde el panel y las fotos que subes.
+// Servidor de la tienda. Guarda lo que publicas desde el panel, las fotos que subes y tus APIs.
 // Las páginas, el catálogo inicial y las imágenes de la tienda salen directo de la carpeta "sitio".
 
 const PRINCIPAL = "principal";
@@ -8,6 +8,7 @@ const MAX_PRODUCTOS = 500;
 const MAX_AVISOS = 12;
 const MAX_INTENTOS = 10;
 const VENTANA_MS = 15 * 60_000;
+const MAX_APIS = 30;
 const TIPOS = { "image/webp": "webp", "image/png": "png", "image/jpeg": "jpg" };
 
 const responder = (datos, estado = 200) =>
@@ -32,6 +33,7 @@ async function prepararTablas(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS tienda (id TEXT PRIMARY KEY, config TEXT NOT NULL, avisos TEXT NOT NULL, actualizado TEXT NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS acceso (id TEXT PRIMARY KEY, sal TEXT NOT NULL, huella TEXT NOT NULL, creado TEXT NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS intentos (origen TEXT NOT NULL, momento INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS apis (id TEXT PRIMARY KEY, nombre TEXT NOT NULL, url TEXT NOT NULL, tipo TEXT NOT NULL, campo TEXT NOT NULL, usuario TEXT NOT NULL, secreto TEXT NOT NULL, activa INTEGER NOT NULL, creado TEXT NOT NULL, probada TEXT NOT NULL DEFAULT '', resultado TEXT NOT NULL DEFAULT '')"),
   ]);
   tablasListas = true;
 }
@@ -165,6 +167,106 @@ async function verFoto(nombre, env) {
   return new Response(foto, { headers: { "content-type": tipo, "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
 }
 
+// ---- APIs del dueño ----
+// La clave de cada API entra una vez, se guarda en la base de datos y nunca vuelve al navegador: solo se muestra su final.
+
+const FORMAS = ["bearer", "cabecera", "basico", "parametro"];
+
+function direccionValida(valor) {
+  if (!esTexto(valor, 500)) return false;
+  try {
+    const url = new URL(valor);
+    const sitio = url.hostname.toLowerCase();
+    return url.protocol === "https:" && !url.username && !url.password && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(sitio) && !/\.(local|internal|localhost)$/.test(sitio);
+  } catch {
+    return false;
+  }
+}
+
+function apiValida(api) {
+  if (!api || typeof api !== "object") return false;
+  if (!esTexto(api.nombre, 80) || !api.nombre.trim() || !direccionValida(api.url) || !FORMAS.includes(api.tipo)) return false;
+  if (!esTexto(api.usuario ?? "", 200) || !esTexto(api.campo ?? "", 60) || !esTexto(api.secreto ?? "", 4000)) return false;
+  if (/[^\x20-\x7e]/.test(api.secreto ?? "") && api.tipo !== "basico") return false;
+  if (api.tipo === "basico") return Boolean((api.usuario ?? "").trim());
+  return api.tipo === "bearer" || /^[A-Za-z0-9_-]{1,60}$/.test(api.campo ?? "");
+}
+
+const mostrarApi = ({ secreto, activa, ...resto }) => ({ ...resto, activa: Boolean(activa), final: secreto.length >= 12 ? secreto.slice(-4) : "" });
+
+async function listarApis(env) {
+  const { results } = await env.DB.prepare("SELECT * FROM apis ORDER BY creado").all();
+  return results.map(mostrarApi);
+}
+
+async function guardarApi(datos, env) {
+  const api = datos.api;
+  if (!apiValida(api)) return rechazar("api-datos");
+  const anterior = api.id ? await env.DB.prepare("SELECT secreto, creado, url FROM apis WHERE id = ?").bind(String(api.id)).first() : null;
+  if (api.id && !anterior) return rechazar("no-existe", 404);
+  const nuevo = (api.secreto ?? "").trim();
+  if (!anterior && !nuevo) return rechazar("api-clave");
+  // Si cambia el servidor de destino hay que escribir la clave otra vez, para que no llegue a donde no debe.
+  if (anterior && !nuevo && new URL(anterior.url).host !== new URL(api.url).host) return rechazar("api-destino");
+  if (!anterior) {
+    const { total } = await env.DB.prepare("SELECT COUNT(*) AS total FROM apis").first();
+    if (total >= MAX_APIS) return rechazar("api-limite");
+  }
+  await env.DB.prepare("INSERT INTO apis (id, nombre, url, tipo, campo, usuario, secreto, activa, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET nombre = excluded.nombre, url = excluded.url, tipo = excluded.tipo, campo = excluded.campo, usuario = excluded.usuario, secreto = excluded.secreto, activa = excluded.activa, probada = '', resultado = ''")
+    .bind(anterior ? String(api.id) : crypto.randomUUID(), api.nombre.trim(), api.url.trim(), api.tipo, (api.campo ?? "").trim(), (api.usuario ?? "").trim(), nuevo || anterior.secreto, api.activa === false ? 0 : 1, anterior?.creado ?? new Date().toISOString()).run();
+  return responder({ ok: true, apis: await listarApis(env) });
+}
+
+async function borrarApi(datos, env) {
+  await env.DB.prepare("DELETE FROM apis WHERE id = ?").bind(String(datos.id ?? "")).run();
+  return responder({ ok: true, apis: await listarApis(env) });
+}
+
+function prepararLlamada(api) {
+  const url = new URL(api.url);
+  const headers = new Headers({ accept: "application/json" });
+  if (api.tipo === "bearer") headers.set("authorization", `Bearer ${api.secreto}`);
+  if (api.tipo === "cabecera") headers.set(api.campo, api.secreto);
+  if (api.tipo === "basico") headers.set("authorization", `Basic ${btoa(String.fromCharCode(...new TextEncoder().encode(`${api.usuario}:${api.secreto}`)))}`);
+  if (api.tipo === "parametro") url.searchParams.set(api.campo, api.secreto);
+  return { url, headers };
+}
+
+/** Hace una sola consulta de lectura. No compra, no paga y no cambia nada en el otro servicio. */
+async function probarApi(datos, env) {
+  const api = await env.DB.prepare("SELECT * FROM apis WHERE id = ?").bind(String(datos.id ?? "")).first();
+  if (!api) return rechazar("no-existe", 404);
+  let resultado = "sin-respuesta";
+  try {
+    const { url, headers } = prepararLlamada(api);
+    const respuesta = await fetch(url, { headers, redirect: "manual", signal: AbortSignal.timeout(10_000) });
+    await respuesta.body?.cancel();
+    const { status } = respuesta;
+    if (status >= 200 && status < 300) resultado = "bien";
+    else if (status >= 300 && status < 400) resultado = "redirige";
+    else if (status === 401 || status === 403) resultado = "rechaza";
+    else if (status === 429 || status >= 500) resultado = "ocupado";
+    else resultado = "direccion";
+  } catch (error) {
+    console.error("api de prueba", error?.name);
+  }
+  await env.DB.prepare("UPDATE apis SET probada = ?, resultado = ? WHERE id = ?").bind(new Date().toISOString(), resultado, api.id).run();
+  return responder({ ok: true, apis: await listarApis(env) });
+}
+
+async function apis(request, env, accion) {
+  const { datos, exceso } = await leerJson(request, 10_000);
+  if (exceso) return rechazar("grande", 413);
+  if (!datos) return rechazar("formato");
+  const rechazo = await revisarClave(request, env, datos.clave);
+  if (rechazo) return rechazo;
+  if (accion === "") return responder({ ok: true, apis: await listarApis(env) });
+  if (accion === "/guardar") return guardarApi(datos, env);
+  if (accion === "/probar") return probarApi(datos, env);
+  if (accion === "/borrar") return borrarApi(datos, env);
+  return rechazar("no-existe", 404);
+}
+
 async function api(request, env, url) {
   const ruta = url.pathname;
   if (request.method === "GET") {
@@ -179,6 +281,7 @@ async function api(request, env, url) {
   if (ruta === "/api/entrar") return entrar(request, env);
   if (ruta === "/api/publicar") return publicar(request, env);
   if (ruta === "/api/imagen") return guardarFoto(request, env);
+  if (/^\/api\/apis(\/|$)/.test(ruta)) return apis(request, env, ruta.slice("/api/apis".length));
   return rechazar("no-existe", 404);
 }
 

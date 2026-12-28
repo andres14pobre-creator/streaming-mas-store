@@ -9,9 +9,10 @@ import { Switch } from "@/components/ui/switch";
 import { categories, descriptionTones, hoyEnColombia, money, stockOptions, tones, type Category, type DescriptionTone, type Product, type Promo, type Stock, type StoreConfig, type Tone } from "@/lib/store-config";
 import { clearStats, revenueSince, topProducts, useStoreStats } from "@/lib/store-analytics";
 import { PORTADA_NUEVA } from "@/lib/platform-covers";
+import { ApisPanel } from "@/components/apis-panel";
 import { RechargesPanel } from "@/components/recharges-panel";
 
-type Tab = "productos" | "precios" | "contacto" | "promos" | "clientes" | "stats" | "recargas";
+type Tab = "productos" | "precios" | "contacto" | "promos" | "clientes" | "stats" | "recargas" | "apis";
 
 const tabLabels: Record<Tab, string> = {
   productos: "Plataformas",
@@ -21,6 +22,7 @@ const tabLabels: Record<Tab, string> = {
   clientes: "Clientes",
   stats: "Estadísticas",
   recargas: "Recargas",
+  apis: "APIs",
 };
 
 function Bar({ label, value, max, hint, tone = "bg-secondary" }: { label: string; value: number; max: number; hint?: string; tone?: string }) {
@@ -363,14 +365,14 @@ export function AdminPanel({ config, save, reset, markPublished, triggerClassNam
             ) : (
               <>
                 <div className="flex shrink-0 gap-2 overflow-x-auto border-b border-border p-3">
-                  {(["productos", "precios", "recargas", "contacto", "promos", "clientes", "stats"] as Tab[]).map((item) => (
+                  {(["productos", "precios", "recargas", "apis", "contacto", "promos", "clientes", "stats"] as Tab[]).map((item) => (
                     <Button key={item} size="sm" className="shrink-0" variant={tab === item ? "default" : "outline"} onClick={() => setTab(item)}>
                       {tabLabels[item]}
                     </Button>
                   ))}
                 </div>
 
-                {tab !== "recargas" && <div className="grid shrink-0 gap-2 border-b border-border bg-panel p-3">
+                {tab !== "recargas" && tab !== "apis" && <div className="grid shrink-0 gap-2 border-b border-border bg-panel p-3">
                   <Button onClick={publishAll} disabled={publishing || !ready} className="h-11 w-full bg-confirm font-bold text-confirm-foreground hover:bg-confirm/85">
                     <CloudUpload /> {publishing ? "Publicando..." : ready ? "Publicar para todo el mundo" : "Cargando catálogo..."}
                   </Button>
@@ -391,6 +393,7 @@ export function AdminPanel({ config, save, reset, markPublished, triggerClassNam
                   {tab === "precios" && <PriceListTab config={config} />}
 
                   {tab === "recargas" && <RechargesPanel />}
+                  {tab === "apis" && <ApisPanel clave={clave.current} />}
 
                   {tab === "contacto" && (
                     <>

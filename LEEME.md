@@ -21,6 +21,8 @@ Desde ahí, cada cambio que llegue al repositorio se publica solo.
 
 Toca el engranaje de arriba a la derecha y escribe tu clave. Los cambios se ven para todos al tocar **Publicar para todo el mundo**.
 
+En la pestaña **APIs** guardas las conexiones con otros servicios (hasta 30) y pruebas si responden. Las claves quedan en la base de datos de la tienda, no en este repositorio, y el panel solo muestra sus últimas 4 letras. Guardar una API no compra ni activa nada por sí solo.
+
 Si olvidas la clave: en Cloudflare abre la base de datos de la tienda, ejecuta `DELETE FROM acceso;` y vuelve a usar el enlace de configuración.
 
 ## Cambiar el código

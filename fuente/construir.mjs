@@ -62,4 +62,5 @@ const html = (await readFile(join(aqui, "index.html"), "utf8"))
   .replace("<!--js-->", entrada)
   .replace("<!--dominio-->\n", etiquetas ? `${etiquetas}\n` : "");
 await writeFile(join(sitio, "index.html"), html);
+await writeFile(join(sitio, "version.txt"), `${entrada} ${archivoCss}\n`); // para saber qué versión está en línea
 console.log({ entrada, archivoCss, kbCss: Math.round(css.length / 1024), kbJs: Object.fromEntries(Object.entries(js.metafile.outputs).map(([nombre, salida]) => [nombre.split("/").pop(), Math.round(salida.bytes / 1024)])) });

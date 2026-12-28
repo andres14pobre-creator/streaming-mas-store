@@ -39,6 +39,21 @@ export async function subirImagen(clave: string, datos: string): Promise<Resulta
   return (await respuesta.json()) as Resultado<{ url: string }>;
 }
 
+export type FormaApi = "bearer" | "cabecera" | "basico" | "parametro";
+export type ApiGuardada = {
+  id: string; nombre: string; url: string; tipo: FormaApi; campo: string; usuario: string;
+  /** Últimos 4 caracteres. La clave completa nunca sale del servidor. */
+  final: string;
+  activa: boolean; probada: string; resultado: string;
+};
+export type ApiNueva = { id?: string; nombre: string; url: string; tipo: FormaApi; campo: string; usuario: string; secreto: string; activa: boolean };
+type ListaApis = { apis: ApiGuardada[] };
+
+export const listarApis = (clave: string) => enviar<ListaApis>("/api/apis", { clave });
+export const guardarApi = (clave: string, api: ApiNueva) => enviar<ListaApis>("/api/apis/guardar", { clave, api });
+export const probarApi = (clave: string, id: string) => enviar<ListaApis>("/api/apis/probar", { clave, id });
+export const borrarApi = (clave: string, id: string) => enviar<ListaApis>("/api/apis/borrar", { clave, id });
+
 export const mensajes: Record<string, string> = {
   clave: "Clave incorrecta.",
   "sin-clave": "Todavía no has creado tu clave. Abre primero tu enlace de configuración.",
@@ -48,6 +63,10 @@ export const mensajes: Record<string, string> = {
   espera: "Demasiados intentos. Espera 15 minutos y vuelve a probar.",
   grande: "La imagen o el catálogo pesa demasiado.",
   formato: "Hay un dato con un formato que no se puede guardar.",
+  "api-datos": "Revisa los datos. La dirección debe empezar por https:// y la clave no puede llevar tildes ni espacios raros.",
+  "api-clave": "Escribe la clave o token de la API.",
+  "api-destino": "Cambiaste la dirección a otro servidor. Escribe la clave otra vez para guardarla.",
+  "api-limite": "Llegaste al máximo de 30 APIs. Borra una que no uses.",
 };
 
 export const mensajeDe = (motivo: string) => mensajes[motivo] ?? "No se pudo completar. Revisa tu conexión e inténtalo de nuevo.";

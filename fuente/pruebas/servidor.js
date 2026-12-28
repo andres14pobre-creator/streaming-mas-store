@@ -10,6 +10,7 @@ export function crearEntorno(codigoHuella = "") {
   const preparar = (sql, valores = []) => ({
     bind: (...nuevos) => preparar(sql, nuevos),
     first: async () => db.query(sql).get(...valores) ?? null,
+    all: async () => ({ results: db.query(sql).all(...valores) }),
     run: async () => { const r = db.query(sql).run(...valores); return { meta: { changes: r.changes } }; },
   });
   const fotos = new Map();
@@ -31,6 +32,8 @@ export const pedir = (env, ruta, opciones) => worker.fetch(new Request(`https://
 
 if (import.meta.main) {
   const env = crearEntorno(process.env.CODIGO_HUELLA);
+  // En las pruebas de pantalla, los servicios externos se imitan: "bien" acepta y el resto rechaza la clave.
+  if (process.env.IMITAR_APIS) globalThis.fetch = async (url) => new Response("{}", { status: new URL(url).pathname.includes("bien") ? 200 : 401 });
   const servidor = Bun.serve({ port: Number(process.env.PORT ?? 4173), fetch: (request) => worker.fetch(request, env) });
   console.log(`Tienda de prueba en ${servidor.url}`);
 }

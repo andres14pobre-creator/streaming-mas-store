@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Sora", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-trust: var(--trust);
+  --color-nequi: var(--nequi);
+  --color-confirm: var(--confirm);
+  --color-confirm-foreground: var(--confirm-foreground);
+  --color-cinema-title: var(--cinema-title);
+  --color-cinema-price: var(--cinema-price);
+  --shadow-card: 0 20px 45px color-mix(in oklab, var(--background) 88%, transparent);
+  --shadow-button: 0 12px 32px color-mix(in oklab, var(--primary) 48%, transparent), 0 0 18px color-mix(in oklab, var(--primary) 25%, transparent);
+  --shadow-cyan: 0 0 28px color-mix(in oklab, var(--secondary) 16%, transparent);
+  --shadow-neon: 0 0 24px color-mix(in oklab, var(--primary) 45%, transparent);
+  --shadow-confirm: 0 0 26px color-mix(in oklab, var(--confirm) 16%, transparent);
+  --shadow-velocity: 0 22px 55px color-mix(in oklab, var(--background) 78%, transparent), 0 0 26px color-mix(in oklab, var(--primary) 10%, transparent);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.9rem;
+  --background: oklch(0.15 0.0208 264.34);
+  --foreground: oklch(0.97 0.012 290);
+  --card: oklch(0.145 0.04 290 / 96%);
+  --card-foreground: oklch(0.97 0.012 290);
+  --popover: oklch(0.15 0.04 290);
+  --popover-foreground: oklch(0.97 0.012 290);
+  --primary: oklch(0.61 0.27 295);
+  --primary-foreground: oklch(0.985 0.008 295);
+  --secondary: oklch(0.72 0.19 255);
+  --secondary-foreground: oklch(0.12 0.04 285);
+  --muted: oklch(0.18 0.04 290);
+  --muted-foreground: oklch(0.74 0.03 290);
+  --accent: oklch(0.23 0.075 295);
+  --accent-foreground: oklch(0.98 0.01 295);
+  --destructive: oklch(0.63 0.24 25);
+  --destructive-foreground: oklch(0.985 0.008 25);
+  --border: oklch(0.38 0.09 290 / 55%);
+  --input: oklch(0.29 0.075 290);
+  --ring: oklch(0.67 0.25 295);
+  --panel: oklch(0.125 0.035 290 / 94%);
+  --panel-border: oklch(0.48 0.15 295 / 52%);
+  --cinema-title: oklch(0.975 0.012 290);
+  --cinema-price: oklch(0.8 0.18 295);
+  --cinema-overlay: linear-gradient(to bottom, color-mix(in oklab, var(--background) 72%, transparent), color-mix(in oklab, var(--background) 94%, transparent) 650px, var(--background));
+  --cinema-text-shadow: 0 3px 24px var(--background), 0 0 36px color-mix(in oklab, var(--primary) 18%, transparent);
+  --trust: oklch(0.72 0.22 330);
+  --nequi: oklch(0.65 0.28 320);
+  --confirm: oklch(0.76 0.19 159);
+  --confirm-foreground: oklch(0.12 0.03 252);
+  --card-fade: linear-gradient(to bottom, transparent 12%, color-mix(in oklab, var(--card) 20%, transparent) 45%, var(--card) 90%);
+  --hero-shade: radial-gradient(circle at center, transparent 0%, color-mix(in oklab, var(--background) 35%, transparent) 70%, var(--background));
+  --hero-premium: radial-gradient(ellipse 60% 75% at 82% 44%, color-mix(in oklab, var(--primary) 19%, transparent), transparent 72%), radial-gradient(ellipse 45% 55% at 12% 18%, color-mix(in oklab, var(--secondary) 7%, transparent), transparent 75%), var(--background);
+  --footer: radial-gradient(ellipse at center, color-mix(in oklab, var(--primary) 13%, var(--background)), var(--background) 72%);
+  --gradient-button: linear-gradient(135deg, var(--primary), var(--trust));
+  --chart-1: oklch(0.61 0.27 295);
+  --chart-2: oklch(0.72 0.19 255);
+  --chart-3: oklch(0.72 0.22 330);
+  --chart-4: oklch(0.8 0.18 295);
+  --chart-5: oklch(0.76 0.19 159);
+  --sidebar: oklch(0.125 0.035 290);
+  --sidebar-foreground: oklch(0.97 0.012 290);
+  --sidebar-primary: oklch(0.61 0.27 295);
+  --sidebar-primary-foreground: oklch(0.985 0.008 295);
+  --sidebar-accent: oklch(0.23 0.075 295);
+  --sidebar-accent-foreground: oklch(0.98 0.01 295);
+  --sidebar-border: oklch(0.38 0.09 290 / 55%);
+  --sidebar-ring: oklch(0.67 0.25 295);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+  }
+}
+
+@utility bg-button-gradient { background-image: var(--gradient-button); }
+@utility bg-card-fade { background: var(--card-fade); }
+@utility bg-hero-shade { background: var(--hero-shade); }
+@utility bg-footer { background: var(--footer); }
+@utility shadow-velocity { box-shadow: var(--shadow-velocity); }
+@utility brand-red { color: oklch(0.62 0.27 23); }
+@utility brand-blue { color: oklch(0.82 0.14 229); }
+@utility brand-cyan { color: oklch(0.83 0.16 203); }
+@utility brand-orange { color: oklch(0.72 0.2 48); }
+@utility brand-magenta { color: oklch(0.7 0.24 331); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+html { scroll-behavior: smooth; }
+
+body { overflow-x: hidden; }
+
+.cinema-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--background); overflow: hidden; opacity: 0.2; }
+.cinema-backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cinema-slide { opacity: 0; transform: scale(1.08); transition: opacity 1.8s ease, transform 10s ease-out; }
+.cinema-slide[data-active="true"] { opacity: 1; transform: scale(1); }
+.cinema-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 45% at 50% 18%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%); mix-blend-mode: screen; animation: cinema-glow 7s ease-in-out infinite alternate; }
+@keyframes cinema-glow { from { opacity: 0.45; } to { opacity: 1; } }
+.cinema-backdrop::after { content: ""; position: absolute; inset: 0; background: var(--cinema-overlay); }
+.cinema-heading { text-shadow: var(--cinema-text-shadow); }
+.hero-premium { background: var(--hero-premium); }
+.hero-artwork { filter: drop-shadow(0 30px 55px color-mix(in oklab, var(--primary) 22%, transparent)); mask-image: radial-gradient(ellipse 74% 74% at center, black 58%, transparent 100%); animation: hero-float 7s ease-in-out infinite alternate; }
+.product-premium { content-visibility: auto; contain-intrinsic-size: auto 440px; }
+.product-premium::before { content: ""; position: absolute; z-index: 20; inset: 0 12% auto; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 85%, transparent), transparent); pointer-events: none; }
+.cinema-paused .cinema-glow, .cinema-paused .promotion-copy { animation-play-state: paused; }
+@keyframes hero-float { from { transform: translateY(0) scale(1); } to { transform: translateY(-10px) scale(1.012); } }
+@media (max-width: 639px) { .hero-artwork { margin-inline: -4%; width: 108%; max-width: none; } }
+.promotion-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% center; opacity: 0; transform: scale(1.035); transition: opacity 1.1s ease, transform 9s ease-out; }
+.promotion-scene[data-active="true"] { opacity: 1; transform: scale(1); }
+.promotion-copy { animation: promotion-copy-in 650ms ease-out both; }
+@keyframes promotion-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.horizontal-deals { scrollbar-width: thin; scrollbar-color: var(--primary) transparent; scroll-snap-type: x proximity; }
+.horizontal-deals > * { scroll-snap-align: start; }
+.hero-title-enter { animation: hero-title-in 650ms ease-out both; }
+.hero-card-enter { animation: hero-card-in 750ms 100ms ease-out both; }
+.bottom-nav { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+@keyframes hero-title-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-card-in { from { opacity: 0; transform: translateY(22px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (min-width: 640px) { .bottom-nav { padding-bottom: 0.5rem; } }
+@media (prefers-reduced-motion: reduce) { .cinema-slide { transition: none; transform: none; } .cinema-glow, .hero-artwork, .hero-title-enter, .hero-card-enter { animation: none; } .promotion-scene { transition: none; transform: none; } .promotion-copy { animation: none; } }

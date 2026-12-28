@@ -1,0 +1,18 @@
+{
+  "name": "streaming-mas-store",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // Página y fotos de la tienda: no gastan el cupo gratis de solicitudes
+  "assets": {
+    "directory": "./sitio",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/robots.txt", "/sitemap.xml"]
+  },
+  // Cloudflare crea estos dos espacios solo, la primera vez que se publica
+  "d1_databases": [{ "binding": "DB" }],
+  "kv_namespaces": [{ "binding": "IMAGENES" }],
+  // Huella del código del enlace de configuración (el código no está aquí)
+  "vars": { "CODIGO_INICIAL": "46a3ae69e83ba5bb5e924de5acb168925a04e132ca5f3e092f2f3d565d3e7df8" },
+  "observability": { "enabled": true }
+}

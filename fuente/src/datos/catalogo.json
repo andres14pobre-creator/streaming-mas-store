@@ -1,0 +1,791 @@
+{
+ "catalogVersion": 2,
+ "loyalty": {
+  "afterOrders": 2,
+  "enabled": true,
+  "percent": 5
+ },
+ "nequi": "3144876387",
+ "products": [
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "30 días",
+   "id": "net-gen-30",
+   "image": "/media/catalog-poster-0.webp",
+   "name": "Netflix Genérica · 30 días",
+   "period": "mes",
+   "price": 11900,
+   "short": "Netflix Genérica",
+   "stock": "disponible",
+   "tone": "red",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "27 días",
+   "id": "net-orig-27",
+   "image": "/media/catalog-poster-1.webp",
+   "name": "Netflix Original · 27 días",
+   "period": "mes",
+   "price": 14900,
+   "short": "Netflix Original",
+   "stock": "disponible",
+   "tone": "red",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "33 días",
+   "id": "net-orig-33",
+   "image": "/media/catalog-poster-2.webp",
+   "name": "Netflix Original · 33 días",
+   "period": "mes",
+   "price": 17000,
+   "short": "Netflix Original",
+   "stock": "disponible",
+   "tone": "red",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "30 días",
+   "id": "net-intl-30",
+   "image": "/media/catalog-poster-0.webp",
+   "name": "Netflix Internacional · 30 días",
+   "period": "mes",
+   "price": 15900,
+   "short": "Netflix Internacional",
+   "stock": "disponible",
+   "tone": "red",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "net-full",
+   "image": "/media/catalog-poster-1.webp",
+   "name": "Netflix Cuenta completa Original",
+   "period": "mes",
+   "price": 55900,
+   "short": "Netflix Cuenta completa Original",
+   "stock": "disponible",
+   "tone": "red",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "1 pantalla",
+   "id": "prime-1p",
+   "image": "/media/cover2-prime.webp",
+   "name": "Prime Video · 1 pantalla",
+   "period": "mes",
+   "price": 9900,
+   "short": "Prime Video",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Cuenta completa",
+   "id": "prime-full",
+   "image": "/media/cover2-prime.webp",
+   "name": "Prime Video · Cuenta completa",
+   "period": "mes",
+   "price": 15900,
+   "short": "Prime Video",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "disney-std-gen",
+   "image": "/media/catalog-poster-7.webp",
+   "name": "Disney+ Estándar Genérica",
+   "period": "mes",
+   "price": 8900,
+   "short": "Disney+ Estándar Genérica",
+   "stock": "disponible",
+   "tone": "blue",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "disney-std-orig",
+   "image": "/media/catalog-poster-8.webp",
+   "name": "Disney+ Estándar Original",
+   "period": "mes",
+   "price": 9900,
+   "short": "Disney+ Estándar Original",
+   "stock": "disponible",
+   "tone": "blue",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "disney-prem-gen",
+   "image": "/media/catalog-poster-9.webp",
+   "name": "Disney+ Premium Genérica",
+   "period": "mes",
+   "price": 10900,
+   "short": "Disney+",
+   "stock": "disponible",
+   "tone": "blue",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "disney-prem-orig",
+   "image": "/media/catalog-poster-10.webp",
+   "name": "Disney+ Premium Original",
+   "period": "mes",
+   "price": 15500,
+   "short": "Disney+",
+   "stock": "disponible",
+   "tone": "blue",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Precio por confirmar",
+   "id": "appletv-1p",
+   "image": "/media/cover2-appletv.webp",
+   "name": "Apple TV+ · Pantalla",
+   "period": "mes",
+   "price": 10000,
+   "short": "Apple TV+",
+   "stock": "agotado",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "3 meses",
+   "id": "appletv-3m",
+   "image": "/media/cover2-appletv.webp",
+   "name": "Apple TV+ · 3 meses",
+   "period": "mes",
+   "price": 17900,
+   "short": "Apple TV+",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "1 pantalla",
+   "id": "hbo-1p",
+   "image": "/media/catalog-poster-13.webp",
+   "name": "HBO Max · 1 pantalla",
+   "period": "mes",
+   "price": 8900,
+   "short": "HBO Max",
+   "stock": "disponible",
+   "tone": "blue",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Cuenta completa",
+   "id": "hbo-full",
+   "image": "/media/catalog-poster-14.webp",
+   "name": "HBO Max · Cuenta completa",
+   "period": "mes",
+   "price": 13900,
+   "short": "HBO Max",
+   "stock": "disponible",
+   "tone": "blue",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Pantalla",
+   "id": "hbo-plat-1p",
+   "image": "/media/catalog-poster-15.webp",
+   "name": "HBO Max Platino · Pantalla",
+   "period": "mes",
+   "price": 9900,
+   "short": "HBO Max Platino",
+   "stock": "disponible",
+   "tone": "blue",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Completa",
+   "id": "hbo-plat-full",
+   "image": "/media/catalog-poster-16.webp",
+   "name": "HBO Max Platino · Completa",
+   "period": "mes",
+   "price": 16900,
+   "short": "HBO Max Platino",
+   "stock": "disponible",
+   "tone": "blue",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "1 pantalla",
+   "id": "paramount-1p",
+   "image": "/media/catalog-poster-17.webp",
+   "name": "Paramount+ · 1 pantalla",
+   "period": "mes",
+   "price": 8900,
+   "short": "Paramount+",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Cuenta completa",
+   "id": "paramount-full",
+   "image": "/media/catalog-poster-18.webp",
+   "name": "Paramount+ · Cuenta completa",
+   "period": "mes",
+   "price": 16900,
+   "short": "Paramount+",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "1 pantalla",
+   "id": "vix-1p",
+   "image": "/media/cover2-vix.webp",
+   "name": "ViX · 1 pantalla",
+   "period": "mes",
+   "price": 7900,
+   "short": "ViX",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Cuenta completa",
+   "id": "vix-full",
+   "image": "/media/cover2-vix.webp",
+   "name": "ViX · Cuenta completa",
+   "period": "mes",
+   "price": 13900,
+   "short": "ViX",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "30 días",
+   "id": "crunchy-30",
+   "image": "/media/catalog-poster-21.webp",
+   "name": "Crunchyroll · 30 días",
+   "period": "mes",
+   "price": 10000,
+   "short": "Crunchyroll",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "deportes"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "win-plus",
+   "image": "/media/pro-winsports.webp",
+   "name": "Win Sports+",
+   "period": "mes",
+   "price": 22900,
+   "short": "Win Sports+",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "deportes"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "claro-win",
+   "image": "/media/pro-claro.webp",
+   "name": "Claro Video + Win Sports",
+   "period": "mes",
+   "price": 24900,
+   "short": "Claro Video + Win Sports",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "deportes"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "directv-win",
+   "image": "/media/pro-directv-win.webp",
+   "name": "DIRECTV + Win Sports",
+   "period": "mes",
+   "price": 32900,
+   "short": "DIRECTV + Win Sports",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "deportes"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "directv-nowin",
+   "image": "/media/pro-directv.webp",
+   "name": "DIRECTV sin Win",
+   "period": "mes",
+   "price": 21900,
+   "short": "DIRECTV sin Win",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "productividad"
+   ],
+   "detail": "30 días",
+   "id": "canva-30",
+   "image": "/media/pro-canva.webp",
+   "name": "Canva Pro · 30 días",
+   "period": "mes",
+   "price": 12900,
+   "short": "Canva Pro",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "productividad"
+   ],
+   "detail": "90 días",
+   "id": "canva-90",
+   "image": "/media/pro-canva.webp",
+   "name": "Canva Pro · 90 días",
+   "period": "mes",
+   "price": 17900,
+   "short": "Canva Pro",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "productividad"
+   ],
+   "detail": "30 días",
+   "id": "capcut-30",
+   "image": "/media/pro-capcut.webp",
+   "name": "CapCut Pro · 30 días",
+   "period": "mes",
+   "price": 17900,
+   "short": "CapCut Pro",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "productividad"
+   ],
+   "detail": "1 año",
+   "id": "office-1y",
+   "image": "/media/pro-office.webp",
+   "name": "Microsoft Office · 1 año",
+   "period": "año",
+   "price": 49900,
+   "short": "Microsoft Office",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "musica"
+   ],
+   "detail": "1 mes",
+   "id": "spotify-1m",
+   "image": "/media/pro-spotify.webp",
+   "name": "Spotify Premium · 1 mes",
+   "period": "mes",
+   "price": 13900,
+   "short": "Spotify",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "musica"
+   ],
+   "detail": "3 meses",
+   "id": "spotify-3m",
+   "image": "/media/pro-spotify.webp",
+   "name": "Spotify Premium · 3 meses",
+   "period": "mes",
+   "price": 22900,
+   "short": "Spotify",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "1 mes",
+   "id": "youtube-1m",
+   "image": "/media/cover2-youtube.webp",
+   "name": "YouTube Premium · 1 mes",
+   "period": "mes",
+   "price": 13900,
+   "short": "YouTube",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "2 meses",
+   "id": "youtube-2m",
+   "image": "/media/cover2-youtube.webp",
+   "name": "YouTube Premium · 2 meses",
+   "period": "mes",
+   "price": 19900,
+   "short": "YouTube",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "gaming"
+   ],
+   "detail": "1 mes",
+   "id": "xbox-ult",
+   "image": "/media/catalog-poster-44.webp",
+   "name": "Xbox Game Pass Ultimate · 1 mes",
+   "period": "mes",
+   "price": 55900,
+   "short": "Xbox Game Pass Ultimate",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "gaming"
+   ],
+   "detail": "1 mes",
+   "id": "xbox-prem",
+   "image": "/media/catalog-poster-44.webp",
+   "name": "Xbox Game Pass Premium · 1 mes",
+   "period": "mes",
+   "price": 44900,
+   "short": "Xbox Game Pass",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "educacion"
+   ],
+   "detail": "30 días",
+   "id": "duolingo-30",
+   "image": "/media/pro-duolingo.webp",
+   "name": "Duolingo Pro · 30 días",
+   "period": "mes",
+   "price": 9900,
+   "short": "Duolingo Pro",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "ia"
+   ],
+   "detail": "30 días (plan por confirmar)",
+   "id": "chatgpt-30",
+   "image": "/media/pro-chatgpt.webp",
+   "name": "ChatGPT · 30 días (plan por confirmar)",
+   "period": "mes",
+   "price": 19900,
+   "short": "ChatGPT",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "ia"
+   ],
+   "detail": "1 dispositivo",
+   "id": "chatgpt-go",
+   "image": "/media/pro-chatgpt.webp",
+   "name": "ChatGPT Go · 1 dispositivo",
+   "period": "mes",
+   "price": 16900,
+   "short": "ChatGPT Go",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "ia"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "chatgpt-canva",
+   "image": "/media/pro-chatgpt.webp",
+   "name": "ChatGPT Plus compartido + Canva 1 año",
+   "period": "mes",
+   "price": 32900,
+   "short": "ChatGPT Plus compartido + Canva 1 año",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "ia"
+   ],
+   "detail": "1 mes",
+   "id": "gemini-1m",
+   "image": "/media/pro-gemini.webp",
+   "name": "Gemini IA · 1 mes",
+   "period": "mes",
+   "price": 19900,
+   "short": "Gemini IA",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "ia"
+   ],
+   "detail": "18 meses",
+   "id": "gemini-18m",
+   "image": "/media/pro-gemini.webp",
+   "name": "Gemini IA · 18 meses",
+   "period": "mes",
+   "price": 39900,
+   "short": "Gemini IA",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "ia"
+   ],
+   "detail": "18 meses (sin garantía)",
+   "id": "gemini-pro-18m",
+   "image": "/media/pro-gemini.webp",
+   "name": "Gemini IA Pro · 18 meses (sin garantía)",
+   "period": "mes",
+   "price": 24900,
+   "short": "Gemini IA Pro",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "ia"
+   ],
+   "detail": "Acceso al servicio",
+   "id": "gemini-3pro-5tb",
+   "image": "/media/pro-gemini.webp",
+   "name": "Gemini 3 Pro IA + 5 TB compartidos",
+   "period": "mes",
+   "price": 18900,
+   "short": "Gemini 3 Pro IA + 5 TB compartidos",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "30 días",
+   "id": "adult-30",
+   "image": "/media/catalog-poster-31.webp",
+   "name": "Pornhub · 30 días",
+   "period": "mes",
+   "price": 12900,
+   "short": "Pornhub",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "365 días",
+   "id": "adult-365",
+   "image": "/media/catalog-poster-31.webp",
+   "name": "Pornhub · 365 días",
+   "period": "año",
+   "price": 22900,
+   "short": "Pornhub",
+   "stock": "disponible",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "badge": "Mejor oferta",
+   "categories": [
+    "combos"
+   ],
+   "detail": "Netflix + Disney+",
+   "id": "combo2",
+   "image": "/media/pro-combo2.webp",
+   "includes": [
+    "netflix",
+    "disney"
+   ],
+   "name": "Combo 2",
+   "period": "mes",
+   "price": 27000,
+   "short": "N + Disney+",
+   "tone": "red",
+   "visible": true
+  },
+  {
+   "badge": "Más vendido",
+   "categories": [
+    "combos"
+   ],
+   "detail": "Netflix + Disney+ + Prime",
+   "id": "combo3",
+   "image": "/media/pro-combo3.webp",
+   "includes": [
+    "netflix",
+    "disney",
+    "prime"
+   ],
+   "name": "Combo 3",
+   "period": "mes",
+   "price": 37000,
+   "short": "N + Disney+ + prime",
+   "tone": "cyan",
+   "visible": true
+  },
+  {
+   "categories": [
+    "combos"
+   ],
+   "detail": "Netflix + Disney+ + Prime + Max",
+   "id": "full",
+   "image": "/media/pro-combofull.webp",
+   "includes": [
+    "netflix",
+    "disney",
+    "prime",
+    "max"
+   ],
+   "name": "Combo Full",
+   "period": "mes",
+   "price": 54000,
+   "short": "N + Disney+ + prime + max",
+   "tone": "magenta",
+   "visible": true
+  },
+  {
+   "categories": [
+    "productividad"
+   ],
+   "detail": "🚀 ¡Lleva tu negocio al mundo digital!  En STREAMING Y MÁS STORE creamos tu tienda online con diseño profesional, moderno y personalizado. 💻🛒  ✨ ¡Haz crecer tu negocio y comienza a vender por internet!  📲 Pregunta por tu tienda y cotiza hoy. 💜🚀 ¡Lleva tu negocio al mundo digital!  En STREAMING Y MÁS STORE creamos tu tienda online con diseño profesional, moderno y personalizado. 💻🛒  ✨ ¡Haz crecer tu negocio y comienza a vender por internet!  📲 Pregunta por tu tienda y cotiza hoy. 💜",
+   "id": "p1796613435806",
+   "image": "/media/catalogo-tu-tienda-online.webp",
+   "name": "TU TIENDA ONLINE",
+   "period": "año",
+   "price": 0,
+   "short": "NUEVA",
+   "tone": "red",
+   "visible": true
+  },
+  {
+   "categories": [
+    "streaming"
+   ],
+   "detail": "Descripción corta",
+   "id": "p1798140583910",
+   "image": "/media/catalogo-disney-premium-espn-7.webp",
+   "name": "Disney+ Premium + ESPN 7",
+   "period": "mes",
+   "price": 15900,
+   "short": "NUEVA",
+   "tone": "cyan",
+   "visible": true
+  }
+ ],
+ "promos": [],
+ "whatsapp": "3174634147",
+ "whatsappVisible": true
+}

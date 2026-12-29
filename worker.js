@@ -267,9 +267,29 @@ async function apis(request, env, accion) {
   return rechazar("no-existe", 404);
 }
 
+// TEMPORAL: comprueba desde Cloudflare que el modo de prueba público del proveedor responde. Se quita al terminar.
+async function diagnostico() {
+  const base = "https://juegodigital.store/jd-api/v1/test";
+  const headers = { "X-JD-Key": "jd_test_publica_2026", accept: "application/json", "content-type": "application/json" };
+  const llamar = async (ruta, cuerpo) => {
+    try {
+      const respuesta = await fetch(base + ruta, { method: cuerpo ? "POST" : "GET", headers, body: cuerpo && JSON.stringify(cuerpo), redirect: "manual", signal: AbortSignal.timeout(15_000) });
+      return { ruta, estado: respuesta.status, cuerpo: (await respuesta.text()).slice(0, 1600) };
+    } catch (error) {
+      return { ruta, error: String(error?.message) };
+    }
+  };
+  const salida = [await llamar("/perfil"), await llamar("/productos"), await llamar("/catalogo?tipo=streaming&por_pagina=10"), await llamar("/catalogo?tipo=recarga&por_pagina=10"), await llamar("/recargas/operadores?pais=CO"), await llamar("/pedidos", { producto_id: 8888, cantidad: 1 })];
+  const pedido = await llamar("/pedidos", { producto_id: 8412, cantidad: 1 });
+  salida.push(pedido);
+  try { salida.push(await llamar(`/pedidos/${encodeURIComponent(JSON.parse(pedido.cuerpo).pedido)}`)); } catch { /* sin pedido */ }
+  return responder(salida);
+}
+
 async function api(request, env, url) {
   const ruta = url.pathname;
   if (request.method === "GET") {
+    if (ruta === "/api/diagnostico") return diagnostico();
     if (ruta === "/api/tienda") return verTienda(url, env);
     if (ruta.startsWith("/api/imagen/")) return verFoto(ruta.slice("/api/imagen/".length), env);
     return rechazar("no-existe", 404);

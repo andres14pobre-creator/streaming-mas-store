@@ -98,6 +98,16 @@ afterEach(() => { globalThis.fetch = fetchReal; });
 const API = { nombre: "Proveedor", url: "https://api.proveedor.com/v1/me", tipo: "bearer", campo: "", usuario: "", secreto: "token-super-secreto-9876", activa: true };
 const enApis = (accion, datos) => enviar(`/api/apis${accion}`, { clave: CLAVE, ...datos });
 
+test("las recargas se publican completas y se rechazan si vienen dañadas", async () => {
+  await configurar();
+  const recargas = { activa: true, operadores: ["Claro", "WOM"], valores: [5000, 10000], extra: 500 };
+  expect((await enviar("/api/publicar", { clave: CLAVE, config: { ...catalogo, recargas } })).status).toBe(200);
+  expect((await (await pedir("/api/tienda")).json()).config.recargas).toEqual(recargas);
+  for (const mala of [null, [], { ...recargas, activa: "si" }, { ...recargas, valores: ["5000"] }, { ...recargas, operadores: "Claro" }, { ...recargas, extra: -1 }]) {
+    expect((await enviar("/api/publicar", { clave: CLAVE, config: { ...catalogo, recargas: mala } })).status).toBe(400);
+  }
+});
+
 test("las APIs piden la clave del dueño", async () => {
   await configurar();
   for (const accion of ["", "/guardar", "/probar", "/borrar"]) expect((await enviar(`/api/apis${accion}`, { clave: "mala", api: API, id: "x" })).status).toBe(401);

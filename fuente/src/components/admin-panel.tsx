@@ -372,7 +372,7 @@ export function AdminPanel({ config, save, reset, markPublished, triggerClassNam
                   ))}
                 </div>
 
-                {tab !== "recargas" && tab !== "apis" && <div className="grid shrink-0 gap-2 border-b border-border bg-panel p-3">
+                {tab !== "apis" && <div className="grid shrink-0 gap-2 border-b border-border bg-panel p-3">
                   <Button onClick={publishAll} disabled={publishing || !ready} className="h-11 w-full bg-confirm font-bold text-confirm-foreground hover:bg-confirm/85">
                     <CloudUpload /> {publishing ? "Publicando..." : ready ? "Publicar para todo el mundo" : "Cargando catálogo..."}
                   </Button>
@@ -392,7 +392,7 @@ export function AdminPanel({ config, save, reset, markPublished, triggerClassNam
 
                   {tab === "precios" && <PriceListTab config={config} />}
 
-                  {tab === "recargas" && <RechargesPanel />}
+                  {tab === "recargas" && <RechargesPanel recargas={config.recargas} onChange={(recargas) => save({ ...config, recargas })} />}
                   {tab === "apis" && <ApisPanel clave={clave.current} />}
 
                   {tab === "contacto" && (

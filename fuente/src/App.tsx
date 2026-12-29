@@ -1,13 +1,15 @@
 import { lazy, memo, Suspense, type ComponentProps, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, BellRing, Check, Copy, CreditCard, Flame, Home, ImageOff, LayoutGrid, LoaderCircle, MessageCircle, Minus, Phone, Plus, RefreshCw, Search, Settings, ShieldCheck, ShoppingCart, Star, Tag, Trash2, Trophy, Zap } from "@/components/iconos";
+import { AlertTriangle, BellRing, Check, Copy, CreditCard, Flame, Home, ImageOff, LayoutGrid, LoaderCircle, MessageCircle, Minus, Phone, Plus, RefreshCw, Search, Settings, ShieldCheck, ShoppingCart, Smartphone, Star, Tag, Trash2, Trophy, Zap } from "@/components/iconos";
 import { Button } from "@/components/ui/button";
-import { activePromos, hoyEnColombia, money, quantityRate, stockOptions, useStoreConfig, type Category, type Product } from "@/lib/store-config";
+import { activePromos, hoyEnColombia, money, phone, quantityRate, stockOptions, useStoreConfig, type Category, type Product } from "@/lib/store-config";
 import { trackOrder, trackProductAdd, trackProductView, trackVisit, trackWhatsappClick, useStoreStats } from "@/lib/store-analytics";
 import { CinemaBackground, CinemaExperienceProvider } from "@/components/cinema-experience";
 import { DailyPromotion } from "@/components/daily-promotion";
 import { PlanRecommender } from "@/components/plan-recommender";
 import { AvailabilityHistory } from "@/components/availability-history";
+import { RecargasTienda } from "@/components/recargas-tienda";
 import { readCart, writeCart } from "@/lib/cart-storage";
+import { recargasVisibles } from "@/lib/recargas";
 
 const fallbackCover = "/media/portada-respaldo.jpg";
 const storeLogo = "/media/streaming-mas-logo.webp";
@@ -20,7 +22,6 @@ const filters: { value: "todos" | Category; label: string }[] = [
   { value: "anime", label: "Anime" }, { value: "productividad", label: "Productividad" }, { value: "combos", label: "Combos" },
   { value: "musica", label: "Música" }, { value: "gaming", label: "Videojuegos" }, { value: "educacion", label: "Educación" }, { value: "ia", label: "IA" },
 ];
-const phone = (value: string) => value.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, "$1 $2 $3 $4");
 const stockInfo = (product: Product) => stockOptions.find((option) => option.value === (product.stock ?? "disponible")) ?? stockOptions[0];
 const benefits = [
   { title: "Compra segura", Icon: ShieldCheck },
@@ -208,6 +209,7 @@ export function App() {
     };
   }, [catalogue, deferredQuery, filter]);
   const hasCombos = shownCombos.length > 0;
+  const conRecargas = recargasVisibles(config.recargas);
 
   useEffect(() => {
     const blocked = new Set<Element>();
@@ -218,9 +220,9 @@ export function App() {
       });
       setShowFloatingWhatsApp(blocked.size === 0);
     }, { threshold: 0.06 });
-    document.querySelectorAll("#pedido, #contacto, #combos").forEach((node) => observer.observe(node));
+    document.querySelectorAll("#pedido, #contacto, #combos, #recargas").forEach((node) => observer.observe(node));
     return () => observer.disconnect();
-  }, [hasCombos]);
+  }, [hasCombos, conRecargas]);
 
   const firstOfBrand = (brand: string) => catalogue.find((product) => product.stock !== "agotado" && product.price > 0 && !product.categories.includes("combos") && productBrand(product) === brand);
   const shortcutProducts = shortcutBrands.flatMap((label) => {
@@ -397,6 +399,10 @@ export function App() {
             </span>
             <span className="mt-3 block text-xs font-bold text-foreground transition group-hover:text-primary sm:text-sm">{label}</span>
           </button>)}
+          {conRecargas && <a href="#recargas" className="group w-24 shrink-0 text-center">
+            <span className="mx-auto grid h-24 w-24 place-items-center rounded-full border-2 border-secondary/65 bg-card text-secondary shadow-cyan transition duration-300 group-hover:-translate-y-1 group-hover:border-secondary sm:h-28 sm:w-28"><Smartphone className="h-10 w-10" /></span>
+            <span className="mt-3 block text-xs font-bold text-foreground transition group-hover:text-secondary sm:text-sm">Recargas</span>
+          </a>}
         </div>
       </div>
     </section>
@@ -452,6 +458,8 @@ export function App() {
       {shownCombos.length > 0 && <section id="combos" className={shownProducts.length ? "mt-12" : ""} aria-label="Combos especiales"><SectionHeading first="Combos" accent="Especiales" /><div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">{shownCombos.map((product) => <ProductCard key={product.id} product={product} onAdd={add} promoRate={promotionById[product.id]?.rate ?? 0} promoLabel={promotionById[product.id]?.label} planCount={planCounts[productBrand(product)] ?? 1} />)}</div></section>}
       {noResults && <div className="grid min-h-48 place-items-center border-y border-border text-center"><div><Search className="mx-auto mb-3 h-8 w-8 text-muted-foreground" /><p className="font-bold">No encontramos resultados</p><p className="text-sm text-muted-foreground">Prueba otra palabra o selecciona “Todos”.</p></div></div>}
 
+      {conRecargas && <RecargasTienda recargas={config.recargas} nequi={config.nequi} whatsapp={config.whatsapp} whatsappVisible={config.whatsappVisible} onWhatsApp={trackWhatsappClick} />}
+
       <section id="pedido" className="mt-7 scroll-mt-4 grid gap-4 lg:grid-cols-[1.2fr_.95fr]">
         <div className="rounded-md border border-secondary bg-panel p-4 shadow-cyan sm:p-5"><div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border pb-3"><div className="flex min-w-0 items-center gap-3"><ShoppingCart className="h-8 w-8 shrink-0" /><h2 className="truncate font-display text-2xl font-bold">Tu pedido</h2></div><span className="shrink-0 rounded-full bg-primary px-3 py-1 text-xs font-bold">{count} producto{count === 1 ? "" : "s"}</span></div>
           {entries.length === 0 ? <div className="my-4 grid min-h-32 place-items-center rounded-md border border-dashed border-border text-center text-muted-foreground"><div><ShoppingCart className="mx-auto mb-2 h-9 w-9 opacity-60" /><p className="text-sm">Aún no has agregado ningún producto.</p></div></div> : <div className="divide-y divide-border py-2">{entries.map((item) => <div key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3"><div className="min-w-0"><p className="truncate text-sm font-bold">{item.name}</p><p className="text-xs text-secondary">${money(item.final)} COP · {item.quantity} {item.period}{item.quantity === 1 ? "" : item.period === "mes" ? "es" : "s"}</p>{item.rate > 0 && <p className="text-[11px] font-bold text-trust">Ahorras {Math.round(item.rate * 100)}% <span className="text-muted-foreground line-through">${money(item.subtotal)}</span></p>}</div><div className="flex shrink-0 items-center gap-1"><Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setQuantity(item.id, item.quantity - 1)} aria-label={`Restar ${item.name}`}><Minus /></Button><span className="w-6 text-center text-sm font-bold">{item.quantity}</span><Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setQuantity(item.id, item.quantity + 1)} aria-label={`Sumar ${item.name}`}><Plus /></Button><Button size="icon" variant="ghost" className="h-8 w-8 text-primary hover:text-primary" onClick={() => setQuantity(item.id, 0)} aria-label={`Eliminar ${item.name}`}><Trash2 /></Button></div></div>)}</div>}
@@ -506,9 +514,10 @@ export function App() {
 
     <div className="fixed bottom-24 right-3 z-50 flex items-end gap-2 sm:bottom-6 sm:right-6">{count > 0 && <Button asChild className="hidden h-12 gap-3 rounded-xl border border-secondary bg-panel px-3 text-foreground shadow-cyan hover:bg-accent sm:inline-flex sm:px-4"><a href="#pedido" aria-label={`Ver pedido: ${count} producto${count === 1 ? "" : "s"}, total $${money(total)} COP`}><span className="relative"><ShoppingCart className="h-5 w-5 text-secondary" /><span className="absolute -right-2.5 -top-2.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-black text-primary-foreground">{count}</span></span><span className="text-left leading-tight"><span className="block text-[10px] text-muted-foreground">Ver pedido</span><strong className="block text-sm">${money(total)} COP</strong></span></a></Button>}{config.whatsappVisible && showFloatingWhatsApp && <Button asChild size="icon" className="h-12 w-12 rounded-full bg-confirm text-confirm-foreground shadow-button hover:bg-confirm/85"><a href={helpUrl} target="_blank" rel="noreferrer" onClick={trackWhatsappClick} aria-label="Consultar por WhatsApp"><MessageCircle className="h-6 w-6" /></a></Button>}</div>
     <nav aria-label="Navegación principal" className="bottom-nav fixed inset-x-0 bottom-0 z-50 mx-auto border-t border-panel-border bg-background/95 px-2 pt-2 shadow-velocity backdrop-blur-xl sm:hidden">
-      <div className="grid grid-cols-4 gap-1">
+      <div className={`grid gap-1 ${conRecargas ? "grid-cols-5" : "grid-cols-4"}`}>
         <a href="#inicio" className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-bold text-muted-foreground transition hover:bg-primary/10 hover:text-primary"><Home className="h-5 w-5" />Inicio</a>
         <a href="#catalogo" className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-bold text-muted-foreground transition hover:bg-primary/10 hover:text-primary"><LayoutGrid className="h-5 w-5" />Catálogo</a>
+        {conRecargas && <a href="#recargas" className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-bold text-muted-foreground transition hover:bg-primary/10 hover:text-primary"><Smartphone className="h-5 w-5" />Recargas</a>}
         <a href="#pedido" className="relative flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-bold text-muted-foreground transition hover:bg-primary/10 hover:text-primary" aria-label={`Pedido con ${count} producto${count === 1 ? "" : "s"}`}><span className="relative"><ShoppingCart className="h-5 w-5" /><span className="absolute -right-3 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-button-gradient px-1 text-[9px] font-black text-primary-foreground">{count}</span></span>Pedido</a>
         <a href="#avisos" className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-bold text-muted-foreground transition hover:bg-primary/10 hover:text-primary"><BellRing className="h-5 w-5" />Avisos</a>
       </div>

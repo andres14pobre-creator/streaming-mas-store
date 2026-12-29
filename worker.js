@@ -71,11 +71,17 @@ const esTexto = (valor, maximo) => typeof valor === "string" && valor.length <= 
 const esImagen = (valor) => esTexto(valor, 2000) && /^(\/(?!\/)|https:\/\/)/.test(valor);
 const esCelular = (valor) => typeof valor === "string" && /^\d{7,15}$/.test(valor);
 
+const recargasValidas = (recargas) => Boolean(recargas) && typeof recargas === "object" && typeof recargas.activa === "boolean"
+  && Array.isArray(recargas.operadores) && recargas.operadores.length <= 20 && recargas.operadores.every((nombre) => esTexto(nombre, 40))
+  && Array.isArray(recargas.valores) && recargas.valores.length <= 20 && recargas.valores.every((valor) => Number.isInteger(valor) && valor > 0)
+  && Number.isInteger(recargas.extra) && recargas.extra >= 0;
+
 /** Solo se guarda lo que la tienda sabe mostrar. */
 function configValida(config) {
   if (!config || typeof config !== "object" || Array.isArray(config)) return false;
   if (!esCelular(config.nequi) || !esCelular(config.whatsapp)) return false;
   if (!Array.isArray(config.products) || config.products.length > MAX_PRODUCTOS || !Array.isArray(config.promos)) return false;
+  if (config.recargas !== undefined && !recargasValidas(config.recargas)) return false;
   const vistos = new Set();
   return config.products.every((producto) => {
     if (!producto || typeof producto !== "object" || !esTexto(producto.id, 120) || !producto.id || vistos.has(producto.id)) return false;

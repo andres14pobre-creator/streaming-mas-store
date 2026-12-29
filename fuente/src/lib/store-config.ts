@@ -3,6 +3,7 @@ import catalogo from "@/datos/catalogo.json";
 import { leerTienda, type Aviso } from "@/lib/api";
 import { readBackup, writeBackup } from "@/lib/config-backup";
 import { portadaPara } from "@/lib/platform-covers";
+import { normalizarRecargas, recargasIniciales, type Recargas } from "@/lib/recargas";
 
 export type Category = "streaming" | "deportes" | "anime" | "productividad" | "combos" | "musica" | "gaming" | "educacion" | "ia";
 export type Tone = "red" | "blue" | "cyan" | "orange" | "magenta";
@@ -52,6 +53,7 @@ export type StoreConfig = {
   products: Product[];
   promos: Promo[];
   loyalty: Loyalty;
+  recargas: Recargas;
 };
 
 export const categories: { value: Category; label: string }[] = [
@@ -76,7 +78,7 @@ export const descriptionTones: { value: DescriptionTone; label: string; text: st
 ];
 
 /** Catálogo con el que abre la tienda. Los cambios que publicas desde el panel lo reemplazan. */
-export const defaultConfig = catalogo as unknown as StoreConfig;
+export const defaultConfig = { ...catalogo, recargas: recargasIniciales } as unknown as StoreConfig;
 
 const STORAGE_KEY = "sms-store-config-v1";
 const DIRTY_KEY = "sms-store-config-dirty-v1";
@@ -106,6 +108,7 @@ export function normalizeConfig(value: Partial<StoreConfig> | undefined): StoreC
     products,
     promos: Array.isArray(value?.promos) ? value.promos : defaultConfig.promos,
     loyalty: { ...defaultConfig.loyalty, ...value?.loyalty },
+    recargas: normalizarRecargas(value?.recargas),
   };
 }
 
@@ -278,6 +281,7 @@ export function useStoreConfig() {
 }
 
 export const money = (amount: number) => new Intl.NumberFormat("es-CO").format(amount);
+export const phone = (value: string) => value.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, "$1 $2 $3 $4");
 
 export const quantityRate = (quantity: number) => (quantity >= 3 ? 0.1 : quantity === 2 ? 0.05 : 0);
 
